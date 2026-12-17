@@ -1,0 +1,179 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  padding: 16px;
+  gap: 16px;
+  background: #edf1f5;
+  color: #17212b;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+header, nav, .hero, aside, main, article, footer {
+  padding: 20px;
+  border-radius: 12px;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+header {
+  grid-area: header;
+  background: #17212b;
+  color: white;
+}
+
+.breakpoint {
+  color: #a4f3d9;
+  font-size: 0.85rem;
+}
+
+nav {
+  grid-area: navigatie;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  background: #d3defc;
+}
+
+a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.hero {
+  grid-area: hero;
+  padding: 36px 24px;
+  background: #a4f3d9;
+}
+
+.hero h2 {
+  font-size: clamp(1.7rem, 4vw, 3.5rem);
+  letter-spacing: -0.04em;
+}
+
+aside {
+  grid-area: categorieen;
+  background: #ffe1be;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  line-height: 2;
+}
+
+
+main {
+  grid-area: producten;
+  display: grid;
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  background: white;
+}
+
+
+main h2 {
+  grid-column: 1 / -1;
+}
+
+article {
+  display: grid;
+  align-content: space-between;
+  gap: 32px;
+  background: #e6e2fc;
+}
+
+article span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #514484;
+}
+
+footer {
+  grid-area: footer;
+  background: #17212b;
+  color: white;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  body {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "header navigatie"
+      "hero hero"
+      "categorieen categorieen"
+      "producten producten"
+      "footer footer";
+  }
+
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  li {
+    display: inline-block;
+    margin-right: 16px;
+  }
+
+  .breakpoint::after {
+    content: "Tablet";
+  }
+}
+
+
+@media (max-width: 600px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "navigatie"
+      "hero"
+      "categorieen"
+      "producten"
+      "footer";
+  }
+
+  main {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  nav {
+    padding: 16px 4px;
+  }
+
+  .breakpoint::after {
+    content: "Mobiel";
+  }
+}
+
+/* Desktop */
+@media (min-width: 901px) {
+  body {
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "header navigatie"
+      "hero hero"
+      "categorieen producten"
+      "footer footer";
+  }
+
+  main {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .breakpoint::after {
+    content: "Desktop";
+  }
+}
